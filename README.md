@@ -10,7 +10,7 @@ Navion is a mobile app for campus life. It gives students indoor and outdoor nav
 
 ## Try the app (Android)
 
-1. Open the [**latest release**](https://github.com/War009/Navion/releases/latest) on your phone, or scan the QR code.
+1. Open the [**latest release**](https://github.com/War009/Navion_Official/releases/latest) on your phone, or scan the QR code.
 2. Download `Navion.apk` and open it.
 3. If asked, allow **Install unknown apps** for your browser.
 
