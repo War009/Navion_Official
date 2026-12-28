@@ -10,7 +10,7 @@ Navion is a mobile app for campus life. It gives students indoor and outdoor nav
 
 ## Try the app (Android)
 
-1. Open the [**latest release**](https://github.com/YOUR-USERNAME/Navion/releases/latest) on your phone, or scan the QR code.
+1. Open the [**latest release**](https://github.com/War009/Navion/releases/latest) on your phone, or scan the QR code.
 2. Download `Navion.apk` and open it.
 3. If asked, allow **Install unknown apps** for your browser.
 
@@ -42,6 +42,14 @@ Navion is a mobile app for campus life. It gives students indoor and outdoor nav
 ## How building recognition works
 
 We collected 773 photos of 23 campus locations and trained a MobileNetV2 model with transfer learning. The model runs on the phone as TensorFlow Lite. In the app, GPS narrows the choice to nearby buildings, and the model picks among them. On photos held back from training, the model alone reached about 77% accuracy, and GPS filtering improves it further in our tests.
+
+## How AR navigation works
+
+1. **Route planning.** The app plans the route on the campus map. Outdoors it uses the campus walking-path network with a shortest-path search (Dijkstra). Indoors it uses a floor map of rooms and corridors with an A* search. You can choose a standard or an accessible route.
+2. **Hand-off to AR.** The route's waypoints are passed from the Flutter app to the Unity AR view.
+3. **Guidance on the camera.** Unity, using AR Foundation and ARCore, draws 3D arrows and a path on the live camera view, so you follow the line to your destination.
+4. **Live tracking.** The app keeps tracking your position. If you leave the route, it detects that and calculates a new one. It also detects when you arrive.
+5. **Outdoor to indoor.** When you reach a building, the app switches from outdoor navigation to the indoor map.
 
 ## Tech stack
 
